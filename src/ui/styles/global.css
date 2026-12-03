@@ -1,0 +1,812 @@
+@import "@xyflow/react/dist/style.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  font-size: 100%;
+  overscroll-behavior: none;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+html, body, #root {
+  touch-action: pan-x pan-y;
+  overscroll-behavior: none;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #ffffff;
+  color: #004a74;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+button,
+a,
+input,
+select,
+textarea,
+[role="button"],
+summary {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (max-width: 1023px) {
+  input,
+  select,
+  textarea {
+    font-size: 1rem;
+  }
+}
+
+.safe-area-shell {
+  padding-top: env(safe-area-inset-top, 0rem);
+  padding-right: env(safe-area-inset-right, 0rem);
+  padding-bottom: env(safe-area-inset-bottom, 0rem);
+  padding-left: env(safe-area-inset-left, 0rem);
+}
+
+.sidebar-safe-top {
+  padding-top: env(safe-area-inset-top, 0rem);
+}
+
+.sidebar-safe-bottom {
+  padding-bottom: calc(env(safe-area-inset-bottom, 0rem) + 0.5rem);
+}
+
+.sidebar-brand-gradient {
+  background: linear-gradient(to bottom, #ffffff 0%, #ffffff 35%, #004a74 100%);
+}
+
+.sidebar-panel-shadow {
+  box-shadow: 0.5rem 0 1.5625rem -0.3125rem rgba(0, 0, 0, 0.1);
+}
+
+.sidebar-scroll::-webkit-scrollbar {
+  width: 0.25rem;
+}
+
+.sidebar-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 0.625rem;
+}
+
+.sidebar-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(0.75rem);
+  -webkit-backdrop-filter: blur(0.75rem);
+  border: 0.0625rem solid rgba(255, 255, 255, 0.2);
+}
+
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+*::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, rgba(0, 74, 116, 0.1) 25%, rgba(254, 212, 0, 0.1) 50%, rgba(0, 74, 116, 0.1) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite linear;
+}
+
+@keyframes xeenaps-progress-sweep {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(300%); }
+}
+
+.xeenaps-progress-sweep {
+  animation: xeenaps-progress-sweep 1.4s ease-in-out infinite;
+}
+
+@keyframes xeenaps-dna-v-a {
+  0%     { transform: translateX(0%) scale(0.95); opacity: 0.78; }
+  12.5%  { transform: translateX(120%) scale(1.08); opacity: 0.95; }
+  25%    { transform: translateX(170%) scale(1.15); opacity: 1; }
+  37.5%  { transform: translateX(120%) scale(0.95); opacity: 0.75; }
+  50%    { transform: translateX(0%) scale(0.55); opacity: 0.3; }
+  62.5%  { transform: translateX(-120%) scale(0.9); opacity: 0.75; }
+  75%    { transform: translateX(-170%) scale(1.15); opacity: 1; }
+  87.5%  { transform: translateX(-120%) scale(1.08); opacity: 0.95; }
+  100%   { transform: translateX(0%) scale(0.95); opacity: 0.78; }
+}
+
+@keyframes xeenaps-dna-v-b {
+  0%     { transform: translateX(0%) scale(0.55); opacity: 0.3; }
+  12.5%  { transform: translateX(-120%) scale(0.9); opacity: 0.75; }
+  25%    { transform: translateX(-170%) scale(1.15); opacity: 1; }
+  37.5%  { transform: translateX(-120%) scale(1.08); opacity: 0.95; }
+  50%    { transform: translateX(0%) scale(0.95); opacity: 0.78; }
+  62.5%  { transform: translateX(120%) scale(1.08); opacity: 0.95; }
+  75%    { transform: translateX(170%) scale(1.15); opacity: 1; }
+  87.5%  { transform: translateX(120%) scale(0.95); opacity: 0.75; }
+  100%   { transform: translateX(0%) scale(0.55); opacity: 0.3; }
+}
+
+@keyframes xeenaps-dna-h-a {
+  0%     { transform: translateY(0%) scale(0.95); opacity: 0.78; }
+  12.5%  { transform: translateY(120%) scale(1.08); opacity: 0.95; }
+  25%    { transform: translateY(170%) scale(1.15); opacity: 1; }
+  37.5%  { transform: translateY(120%) scale(0.95); opacity: 0.75; }
+  50%    { transform: translateY(0%) scale(0.55); opacity: 0.3; }
+  62.5%  { transform: translateY(-120%) scale(0.9); opacity: 0.75; }
+  75%    { transform: translateY(-170%) scale(1.15); opacity: 1; }
+  87.5%  { transform: translateY(-120%) scale(1.08); opacity: 0.95; }
+  100%   { transform: translateY(0%) scale(0.95); opacity: 0.78; }
+}
+
+@keyframes xeenaps-dna-h-b {
+  0%     { transform: translateY(0%) scale(0.55); opacity: 0.3; }
+  12.5%  { transform: translateY(-120%) scale(0.9); opacity: 0.75; }
+  25%    { transform: translateY(-170%) scale(1.15); opacity: 1; }
+  37.5%  { transform: translateY(-120%) scale(1.08); opacity: 0.95; }
+  50%    { transform: translateY(0%) scale(0.95); opacity: 0.78; }
+  62.5%  { transform: translateY(120%) scale(1.08); opacity: 0.95; }
+  75%    { transform: translateY(170%) scale(1.15); opacity: 1; }
+  87.5%  { transform: translateY(120%) scale(0.95); opacity: 0.75; }
+  100%   { transform: translateY(0%) scale(0.55); opacity: 0.3; }
+}
+
+@keyframes xeenaps-dna-rung-v {
+  0%, 50%, 100% { transform: scaleX(0); opacity: 0.08; }
+  12.5%, 37.5%, 62.5%, 87.5% { transform: scaleX(0.7); opacity: 0.25; }
+  25%, 75% { transform: scaleX(1); opacity: 0.35; }
+}
+
+@keyframes xeenaps-dna-rung-h {
+  0%, 50%, 100% { transform: scaleY(0); opacity: 0.08; }
+  12.5%, 37.5%, 62.5%, 87.5% { transform: scaleY(0.7); opacity: 0.25; }
+  25%, 75% { transform: scaleY(1); opacity: 0.35; }
+}
+
+.xeenaps-dna-v-a { animation: xeenaps-dna-v-a 1.8s linear infinite; }
+.xeenaps-dna-v-b { animation: xeenaps-dna-v-b 1.8s linear infinite; }
+.xeenaps-dna-h-a { animation: xeenaps-dna-h-a 1.8s linear infinite; }
+.xeenaps-dna-h-b { animation: xeenaps-dna-h-b 1.8s linear infinite; }
+.xeenaps-dna-rung-v { animation: xeenaps-dna-rung-v 1.8s linear infinite; }
+.xeenaps-dna-rung-h { animation: xeenaps-dna-rung-h 1.8s linear infinite; }
+
+.xeenaps-dna-delay-0 { animation-delay: 0s; }
+.xeenaps-dna-delay-1 { animation-delay: -0.15s; }
+.xeenaps-dna-delay-2 { animation-delay: -0.30s; }
+.xeenaps-dna-delay-3 { animation-delay: -0.45s; }
+.xeenaps-dna-delay-4 { animation-delay: -0.60s; }
+.xeenaps-dna-delay-5 { animation-delay: -0.75s; }
+.xeenaps-dna-delay-6 { animation-delay: -0.90s; }
+.xeenaps-dna-delay-7 { animation-delay: -1.05s; }
+.xeenaps-dna-delay-8 { animation-delay: -1.20s; }
+.xeenaps-dna-delay-9 { animation-delay: -1.35s; }
+.xeenaps-dna-delay-10 { animation-delay: -1.50s; }
+.xeenaps-dna-delay-11 { animation-delay: -1.65s; }
+
+@keyframes xeenaps-logo-flip {
+  0%, 4%   { transform: perspective(30rem) rotateY(0deg) rotateX(0deg) scale(1); }
+  14%      { transform: perspective(30rem) rotateY(90deg) rotateX(0deg) scale(1.08); }
+  22%, 27% { transform: perspective(30rem) rotateY(180deg) rotateX(0deg) scale(1); }
+  37%      { transform: perspective(30rem) rotateY(180deg) rotateX(90deg) scale(1.08); }
+  46%, 52% { transform: perspective(30rem) rotateY(180deg) rotateX(180deg) scale(1); }
+  62%      { transform: perspective(30rem) rotateY(270deg) rotateX(180deg) scale(1.08); }
+  71%, 76% { transform: perspective(30rem) rotateY(360deg) rotateX(180deg) scale(1); }
+  86%      { transform: perspective(30rem) rotateY(360deg) rotateX(270deg) scale(1.08); }
+  95%, 100%{ transform: perspective(30rem) rotateY(360deg) rotateX(360deg) scale(1); }
+}
+
+@keyframes xeenaps-logo-dash-rig {
+  /* 1. Muncul dari bawah tanah */
+  0%   { transform: translateX(-3.75rem) translateY(4rem) scaleX(0.85) scaleY(1.18); opacity: 0; }
+  5%   { transform: translateX(-3.75rem) translateY(1.75rem) scaleX(0.92) scaleY(1.1); opacity: 1; }
+  12%  { transform: translateX(-3.75rem) translateY(-0.6rem) scaleX(0.92) scaleY(1.08); opacity: 1; }
+  17%  { transform: translateX(-3.75rem) translateY(0rem) scaleX(1.16) scaleY(0.84); opacity: 1; }
+  21%  { transform: translateX(-3.75rem) translateY(0rem) scaleX(1) scaleY(1); opacity: 1; }
+
+  /* 2. Mundur siap-siap lari (anticipation) */
+  30%  { transform: translateX(-5rem) translateY(0rem) scaleX(1.08) scaleY(0.9); opacity: 1; }
+  34%  { transform: translateX(-5.1rem) translateY(0rem) scaleX(1.1) scaleY(0.88); opacity: 1; }
+
+  /* 3. Lari muter seperti roda (continuous sweep) */
+  56%  { transform: translateX(3.75rem) translateY(0rem) scaleX(1) scaleY(1); opacity: 1; }
+
+  /* 4. Berhenti mendadak (sudden brake & rebound) */
+  60%  { transform: translateX(4.15rem) translateY(0rem) scaleX(1.16) scaleY(0.86); opacity: 1; }
+  64%  { transform: translateX(3.65rem) translateY(0rem) scaleX(0.95) scaleY(1.05); opacity: 1; }
+  68%  { transform: translateX(3.75rem) translateY(0rem) scaleX(1) scaleY(1); opacity: 1; }
+
+  /* 5. Ancang-ancang melompat & menembus langit-langit */
+  76%  { transform: translateX(3.75rem) translateY(0rem) scaleX(1.28) scaleY(0.68); opacity: 1; }
+  80%  { transform: translateX(3.75rem) translateY(0rem) scaleX(1.3) scaleY(0.66); opacity: 1; }
+  85%  { transform: translateX(3.75rem) translateY(-1.75rem) scaleX(0.78) scaleY(1.28); opacity: 1; }
+  94%  { transform: translateX(3.75rem) translateY(-7rem) scaleX(0.72) scaleY(1.35); opacity: 0.95; }
+  97%  { transform: translateX(3.75rem) translateY(-9rem) scaleX(0.72) scaleY(1.35); opacity: 0; }
+  100% { transform: translateX(-3.75rem) translateY(4rem) scaleX(0.85) scaleY(1.18); opacity: 0; }
+}
+
+@keyframes xeenaps-logo-dash-spin {
+  0%, 21% { transform: rotate(0deg); }
+  30%     { transform: rotate(-26deg); }
+  34%     { transform: rotate(-30deg); }
+  56%     { transform: rotate(690deg); }
+  60%     { transform: rotate(744deg); }
+  64%     { transform: rotate(712deg); }
+  68%, 97%{ transform: rotate(720deg); }
+  100%    { transform: rotate(0deg); }
+}
+
+@keyframes xeenaps-logo-dash-shadow {
+  0%, 4%   { transform: translateX(-3.75rem) scaleX(0.4); opacity: 0; }
+  12%      { transform: translateX(-3.75rem) scaleX(0.75); opacity: 0.25; }
+  17%, 21% { transform: translateX(-3.75rem) scaleX(1); opacity: 0.45; }
+  30%, 34% { transform: translateX(-5.1rem) scaleX(1.1); opacity: 0.5; }
+  56%, 68% { transform: translateX(3.75rem) scaleX(1.05); opacity: 0.45; }
+  76%, 80% { transform: translateX(3.75rem) scaleX(1.34); opacity: 0.6; }
+  85%      { transform: translateX(3.75rem) scaleX(0.5); opacity: 0.15; }
+  91%, 100%{ transform: translateX(3.75rem) scaleX(0.2); opacity: 0; }
+}
+
+.xeenaps-logo-flip {
+  animation: xeenaps-logo-flip 3.2s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+.xeenaps-logo-dash-rig {
+  animation: xeenaps-logo-dash-rig 2.8s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+.xeenaps-logo-dash-spin {
+  animation: xeenaps-logo-dash-spin 2.8s ease-in-out infinite;
+  transform-origin: center center;
+}
+
+.xeenaps-logo-dash-shadow {
+  animation: xeenaps-logo-dash-shadow 2.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton,
+  .xeenaps-progress-sweep,
+  .xeenaps-dna-v-a,
+  .xeenaps-dna-v-b,
+  .xeenaps-dna-h-a,
+  .xeenaps-dna-h-b,
+  .xeenaps-dna-rung-v,
+  .xeenaps-dna-rung-h,
+  .xeenaps-logo-flip,
+  .xeenaps-logo-dash-rig,
+  .xeenaps-logo-dash-spin,
+  .xeenaps-logo-dash-shadow,
+  .xeenaps-wave-track,
+  .xeenaps-wave-track-reverse,
+  .xeenaps-wave-track-slow,
+  .xeenaps-wave-track-v,
+  .xeenaps-wave-track-v-reverse,
+  .xeenaps-wave-track-v-slow {
+    animation: none;
+  }
+}
+
+@keyframes vip-shimmer-sweep {
+  0% { transform: translateX(-140%) skewX(-20deg); }
+  45%, 100% { transform: translateX(260%) skewX(-20deg); }
+}
+
+.vip-shimmer-sheen {
+  background: linear-gradient(
+    105deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.18) 42%,
+    rgba(254, 212, 0, 0.36) 50%,
+    rgba(255, 255, 255, 0.24) 58%,
+    transparent 80%
+  );
+  animation: vip-shimmer-sweep 3.2s ease-in-out infinite;
+}
+
+@keyframes xeenaps-bounce {
+  0%, 100% { transform: translateY(0) scale(1.1); }
+  50% { transform: translateY(-0.625rem) scale(1.1); }
+}
+
+.animate-xeenaps-bounce {
+  animation: xeenaps-bounce 3s ease-in-out infinite;
+}
+
+@keyframes xeenaps-wave-drift {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes xeenaps-wave-drift-reverse {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+.xeenaps-wave-track {
+  width: 200%;
+  animation: xeenaps-wave-drift 9s linear infinite;
+  will-change: transform;
+}
+
+.xeenaps-wave-track-reverse {
+  width: 200%;
+  animation: xeenaps-wave-drift-reverse 13s linear infinite;
+  will-change: transform;
+}
+
+.xeenaps-wave-track-slow {
+  width: 200%;
+  animation: xeenaps-wave-drift 17s linear infinite;
+  will-change: transform;
+}
+
+@keyframes xeenaps-wave-drift-vertical {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-50%); }
+}
+
+@keyframes xeenaps-wave-drift-vertical-reverse {
+  0% { transform: translateY(-50%); }
+  100% { transform: translateY(0); }
+}
+
+.xeenaps-wave-track-v {
+  height: 200%;
+  animation: xeenaps-wave-drift-vertical 10s linear infinite;
+  will-change: transform;
+}
+
+.xeenaps-wave-track-v-reverse {
+  height: 200%;
+  animation: xeenaps-wave-drift-vertical-reverse 14s linear infinite;
+  will-change: transform;
+}
+
+.xeenaps-wave-track-v-slow {
+  height: 200%;
+  animation: xeenaps-wave-drift-vertical 19s linear infinite;
+  will-change: transform;
+}
+
+@keyframes phone-rotate {
+  0% { transform: rotate(0deg); }
+  50% { transform: rotate(-90deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.rotate-icon {
+  animation: phone-rotate 2.5s ease-in-out infinite;
+}
+
+@keyframes xeenaps-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.25rem) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes xeenaps-modal-out {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(0.25rem) scale(0.98);
+  }
+}
+
+@keyframes xeenaps-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.375rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes xeenaps-toast-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-0.375rem);
+  }
+}
+
+.xeenaps-swal-show {
+  animation: xeenaps-modal-in 0.16s ease-out forwards;
+}
+
+.xeenaps-swal-hide {
+  animation: xeenaps-modal-out 0.12s ease-in forwards;
+}
+
+.xeenaps-toast-show {
+  animation: xeenaps-toast-in 0.18s ease-out forwards;
+}
+
+.xeenaps-toast-hide {
+  animation: xeenaps-toast-out 0.14s ease-in forwards;
+}
+
+.xeenaps-toast-stack {
+  z-index: 9999;
+}
+
+.swal2-container.swal2-backdrop-show {
+  backdrop-filter: blur(0.25rem);
+  -webkit-backdrop-filter: blur(0.25rem);
+}
+
+.swal2-popup .swal2-icon {
+  margin-top: 0;
+  margin-bottom: 0.75rem;
+  transform: scale(0.82);
+}
+
+.xeenaps-fullscreen-canvas {
+  z-index: 1050;
+}
+
+.xeenaps-modal-overlay {
+  z-index: 1400;
+}
+
+.xeenaps-pdf-overlay {
+  z-index: 1500;
+}
+
+.xeenaps-pdf-popover {
+  z-index: 1600;
+}
+
+.swal2-container {
+  z-index: 9990;
+}
+
+.xeenaps-startup-overlay {
+  z-index: 10010;
+}
+
+.xeenaps-app-header {
+  z-index: 45;
+}
+
+.xeenaps-sidebar-backdrop {
+  z-index: 48;
+}
+
+.xeenaps-modal-tall {
+  height: 85dvh;
+  max-height: 90dvh;
+}
+
+.xeenaps-modal-fit {
+  max-height: calc(100dvh - 2rem);
+}
+
+@media (min-width: 640px) {
+  .xeenaps-modal-fit {
+    max-height: calc(100dvh - 3rem);
+  }
+}
+
+.xeenaps-cursor-pen {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23004a74' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15.707 21.293a1 1 0 0 1-1.414 0l-1.586-1.586a1 1 0 0 1 0-1.414l5.586-5.586a1 1 0 0 1 1.414 0l1.586 1.586a1 1 0 0 1 0 1.414z' fill='%23ffffff'/%3E%3Cpath d='m18 13-1.375-6.874a1 1 0 0 0-.746-.776L3.235 2.028a1 1 0 0 0-1.207 1.207L5.35 15.879a1 1 0 0 0 .776.746L13 18' fill='%23ffffff'/%3E%3Cpath d='m2.3 2.3 7.286 7.286'/%3E%3Ccircle cx='11' cy='11' r='2' fill='%23004a74'/%3E%3C/svg%3E") 2 2, crosshair;
+}
+
+.xeenaps-cursor-eraser {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23e11d48' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21' fill='%23ffffff'/%3E%3Cpath d='M22 21H7'/%3E%3Cpath d='m5 11 9 9'/%3E%3C/svg%3E") 4 20, pointer;
+}
+
+.xeenaps-wysiwyg-editor ul {
+  list-style-type: disc;
+  padding-left: 1.25rem;
+  margin-top: 0.25rem;
+  margin-bottom: 0.25rem;
+}
+
+.xeenaps-wysiwyg-editor ol {
+  list-style-type: decimal;
+  padding-left: 1.25rem;
+  margin-top: 0.25rem;
+  margin-bottom: 0.25rem;
+}
+
+.xeenaps-wysiwyg-editor blockquote {
+  border-left: 0.125rem solid #38bdf8;
+  padding: 0.375rem 0.75rem;
+  font-style: italic;
+  color: #e2e8f0;
+  background-color: rgba(30, 41, 59, 0.75);
+  border-radius: 0 0.5rem 0.5rem 0;
+  margin-top: 0.25rem;
+  margin-bottom: 0.25rem;
+}
+
+.xeenaps-rich-editor ul {
+  list-style-type: disc;
+  padding-left: 1.375rem;
+  margin-top: 0.25rem;
+  margin-bottom: 0.25rem;
+}
+
+.xeenaps-rich-editor ol {
+  list-style-type: decimal;
+  padding-left: 1.375rem;
+  margin-top: 0.25rem;
+  margin-bottom: 0.25rem;
+}
+
+.xeenaps-rich-editor li {
+  margin-top: 0.125rem;
+  margin-bottom: 0.125rem;
+}
+
+.xeenaps-rich-editor u {
+  text-decoration: underline;
+}
+
+.xeenaps-rich-editor b,
+.xeenaps-rich-editor strong {
+  font-weight: 700;
+}
+
+.xeenaps-rich-editor i,
+.xeenaps-rich-editor em {
+  font-style: italic;
+}
+
+.xeenaps-rich-editor details {
+  border: 0.0625rem solid #e2e8f0;
+  border-radius: 0.5rem;
+  padding: 0.375rem 0.625rem;
+  margin-top: 0.375rem;
+  margin-bottom: 0.375rem;
+  background-color: #f8fafc;
+}
+
+.xeenaps-rich-editor details > summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: #004a74;
+  list-style: disclosure-closed;
+}
+
+.xeenaps-rich-editor details[open] > summary {
+  list-style: disclosure-open;
+  margin-bottom: 0.25rem;
+}
+
+.xeenaps-rich-editor details > div,
+.xeenaps-rich-editor details > p {
+  padding-left: 0.25rem;
+  color: #334155;
+}
+
+.react-flow,
+.react-flow__renderer,
+.react-flow__pane,
+.react-flow__pane.draggable {
+  cursor: default;
+}
+
+.react-flow__pane.dragging,
+.react-flow__node.draggable,
+.react-flow__node.draggable.dragging {
+  cursor: move;
+}
+
+.xeenaps-date-input {
+  color-scheme: light;
+}
+
+.xeenaps-date-input::-webkit-calendar-picker-indicator {
+  opacity: 0;
+  position: absolute;
+  right: 0.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1.5rem;
+  height: 1.5rem;
+  cursor: pointer;
+  z-index: 10;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  body.cv-printing-active {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body.cv-printing-active aside,
+  body.cv-printing-active header,
+  body.cv-printing-active .print-hide,
+  body.cv-printing-active button[aria-label="Toggle navigation menu"] {
+    display: none !important;
+  }
+
+  body.cv-printing-active main {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  body.cv-printing-active #cv-print-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    gap: 0 !important;
+  }
+
+  body.cv-printing-active .cv-a4-page-outer {
+    width: 210mm !important;
+    height: 297mm !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    page-break-after: always;
+    break-after: page;
+  }
+
+  body.cv-printing-active .cv-a4-page-outer:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  body.cv-printing-active .cv-a4-page-scaler {
+    transform: scale(1.333333) !important;
+    transform-origin: top left !important;
+  }
+}
+
+/* --- INTERACTIVE GUIDED TOUR LAYER & ANIMATIONS --- */
+.xeenaps-tour-backdrop {
+  z-index: 10000;
+}
+
+.xeenaps-tour-popover {
+  z-index: 10001;
+}
+
+.xeenaps-tour-prompt {
+  z-index: 10002;
+}
+
+.xeenaps-profile-menu-portal {
+  z-index: 10005;
+}
+
+.xeenaps-profile-menu-scroll {
+  max-height: min(24rem, calc(100dvh - 4.75rem));
+}
+
+.xeenaps-portrait-guard-overlay {
+  z-index: 10020;
+}
+
+.xeenaps-tour-target {
+  scroll-margin-top: 5.5rem;
+  scroll-margin-bottom: 5.5rem;
+}
+
+@keyframes xeenaps-tour-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0.125rem rgba(254, 212, 0, 0.9), 0 0 0 0.375rem rgba(254, 212, 0, 0.28);
+  }
+  50% {
+    box-shadow: 0 0 0 0.1875rem rgba(254, 212, 0, 1), 0 0 0 0.625rem rgba(254, 212, 0, 0.12);
+  }
+}
+
+.xeenaps-tour-ring {
+  animation: xeenaps-tour-pulse 2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xeenaps-tour-ring {
+    animation: none;
+    box-shadow: 0 0 0 0.125rem rgba(254, 212, 0, 0.95);
+  }
+}
+
+/* --- INTERACTIVE 3D FLASHCARD FLIP UTILITIES --- */
+.xeenaps-flashcard-scene {
+  perspective: 75rem;
+}
+
+.xeenaps-flashcard-inner {
+  position: relative;
+  display: grid;
+  width: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.xeenaps-flashcard-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.xeenaps-flashcard-face {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.xeenaps-flashcard-face-back {
+  transform: rotateY(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xeenaps-flashcard-inner {
+    transition: none;
+  }
+}
+
+/* --- TOUCH-SAFE HOVER REVEAL UTILITY --- */
+.xeenaps-hover-reveal {
+  opacity: 1;
+  transition: opacity 0.15s ease;
+}
+
+@media (hover: hover) {
+  .xeenaps-hover-reveal {
+    opacity: 0;
+  }
+  .group:hover .xeenaps-hover-reveal,
+  .group:focus-within .xeenaps-hover-reveal {
+    opacity: 1;
+  }
+}
+
+/* --- SMALL MOBILE LANDSCAPE DROPDOWN SCROLL CAP (3-4 ITEMS + SCROLL) --- */
+@media (orientation: landscape) and (max-height: 33.75rem) and (max-width: 66.25rem) {
+  .xeenaps-dropdown-scroll-fit {
+    max-height: min(11rem, calc(100dvh - 8.25rem));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .xeenaps-profile-menu-scroll {
+    max-height: min(11rem, calc(100dvh - 4.75rem));
+  }
+}
+

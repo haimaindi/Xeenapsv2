@@ -1,0 +1,19 @@
+{
+  "crons": [
+    {
+      "path": "/api/cron-ping",
+      "schedule": "0 19 * * *"
+    },
+    {
+      "path": "/api/push-dispatch",
+      "schedule": "0 * * * *"
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/((?!api/).*)",
+      "destination": "/index.html"
+    }
+  ]
+}
+
